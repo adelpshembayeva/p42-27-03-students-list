@@ -1,3 +1,4 @@
+
 using System.Globalization;
 
 class Program
@@ -7,7 +8,10 @@ class Program
     // это уже делает класс Student (неверные оценки он не примет).
     static void AddScores(Student s, int[] scores)
     {
-        // TODO: напишите решение здесь
+        for (int i = 0; i < scores.Length; i++)
+        {
+            s.AddScore(scores[i]);
+        }
     }
 
     // Верните строку списка: "<номер>. <имя>: <средний балл, округлённый до 0,1>".
@@ -15,14 +19,23 @@ class Program
     // Пример: FormatLine(1, студент Сериков Дамир с оценками 72, 65, 80) → "1. Сериков Дамир: 72,3"
     static string FormatLine(int number, Student s)
     {
-        // TODO: напишите решение здесь
-        return "";
+        if (s.HasScores)
+        {
+            return $"{number}. {s.Name}: {Math.Round(s.Average, 1)}";
+        }
+        else
+        {
+            return $"{number}. {s.Name}: нет оценок";
+        }
     }
 
     // Выведите весь список группы: по одной строке FormatLine на студента, нумерация с 1.
     static void PrintList(Student[] group)
     {
-        // TODO: напишите решение здесь
+        for (int i = 0; i < group.Length; i++)
+        {
+            Console.WriteLine(FormatLine(i + 1, group[i]));
+        }
     }
 
     static void Main()
